@@ -145,9 +145,9 @@ footer{position:relative;z-index:1;text-align:center;padding:1.5rem;color:var(--
   <h2>Projects</h2>
   <p class="lead" style="color:var(--mute)">A few things I’ve built.</p>
   <div class="grid">
-    <article class="card proj"><div class="thumb">🌦️</div><h3>Weather Dashboard</h3><p>Live forecasts with charts and location search.</p><div class="tags"><span class="tag">HTML</span><span class="tag">API</span></div><div class="row"><a class="btn alt" href="https://github.com/Loldr/Weather-app" target="_blank" rel="noopener">View code</a></div><img class="preview" src="C:\Users\ayool\Downloads\portfolio website\weather_app.png" alt="Preview of the Weather Dashboard showing London weather and a 24 hour temperature chart" loading="lazy"></article>
-    <article class="card proj"><div class="thumb">✅</div><h3>Task Tracker</h3><p>A to‑do app with filters, due dates and saved lists.</p><div class="tags"><span class="tag">React</span><span class="tag">CSS</span></div><div class="row"><a class="btn alt" href="https://github.com/Loldr/Task-planner" target="_blank" rel="noopener">View code</a></div><img class="preview" src="C:\Users\ayool\Downloads\portfolio website\taskmanager.png" alt="Preview of the Task Tracker app showing a progress bar, an add task form and a task list" loading="lazy"></article>
-    <article class="card proj"><div class="thumb">🎮</div><h3>Sky Runner Game</h3><p>A small python game with points and levels.</p><div class="tags"><span class="tag">Python</span><a class="btn alt" href="https://github.com/Loldr/Q-BERT-DEMO" target="_blank" rel="noopener">View code</a></div><img class="preview" src="C:\Users\ayool\Downloads\portfolio website\qbertgame.png" alt="Preview of the Sky Runner game showing a yellow character jumping between green platforms" loading="lazy"></article>
+    <article class="card proj"><div class="thumb">🌦️</div><h3>Weather Dashboard</h3><p>Live forecasts with charts and location search.</p><div class="tags"><span class="tag">HTML</span><span class="tag">API</span></div><div class="row"><a class="btn alt" href="https://github.com/Loldr/Weather-app" target="_blank" rel="noopener">View code</a></div><img class="preview" src="images/weather_app.png" alt="Preview of the Weather Dashboard showing London weather and a 24 hour temperature chart" loading="lazy"></article>
+    <article class="card proj"><div class="thumb">✅</div><h3>Task Tracker</h3><p>A to‑do app with filters, due dates and saved lists.</p><div class="tags"><span class="tag">React</span><span class="tag">CSS</span></div><div class="row"><a class="btn alt" href="https://github.com/Loldr/Task-planner" target="_blank" rel="noopener">View code</a></div><img class="preview" src="images/taskmanager.png" alt="Preview of the Task Tracker app showing a progress bar, an add task form and a task list" loading="lazy"></article>
+    <article class="card proj"><div class="thumb">🎮</div><h3>Sky Runner Game</h3><p>A small python game with points and levels.</p><div class="tags"><span class="tag">Python</span><a class="btn alt" href="https://github.com/Loldr/Q-BERT-DEMO" target="_blank" rel="noopener">View code</a></div><img class="preview" src="images/qbertgame.png" alt="Preview of the Sky Runner game showing a yellow character jumping between green platforms" loading="lazy"></article>
   </div>
 </section>
 
@@ -171,11 +171,11 @@ footer{position:relative;z-index:1;text-align:center;padding:1.5rem;color:var(--
   <div class="cv-head">
     <div>
       <h2 style="margin:0 0 .2em">CV</h2>
-      <span id="dl-note">Download Ayoola_Orisadare_CV.docx.pdf</span>
+      <span id="dl-note">CV file path: pdf/Ayoola_Orisadare_CV.docx.pdf</span>
     </div>
     <div class="cv-actions">
-      <a class="btn" id="dl-btn" href="Ayoola_Orisadare_CV.docx.pdf" download="Ayoola_Orisadare_CV.docx.pdf">Download CV (PDF)</a>
-      <a class="btn alt" id="view-btn" href="Ayoola_Orisadare_CV.docx.pdf" target="_blank" rel="noopener">View full PDF</a>
+      <a class="btn" id="dl-btn" href="pdf/Ayoola_Orisadare_CV.docx.pdf" download="Ayoola_Orisadare_CV.docx.pdf">Download CV (PDF)</a>
+      <a class="btn alt" id="view-btn" href="pdf/Ayoola_Orisadare_CV.docx.pdf" target="_blank" rel="noopener">View full PDF</a>
     </div>
   </div>
   <div class="card cv-doc" id="cv-doc"></div>
@@ -188,31 +188,7 @@ const $=s=>document.querySelector(s);
 // views
 const views=['home','projects','skills','snippets','cv'];
 const langs=[['JavaScript',40],['Python',70],['HTML & CSS',75],['C#',75],['C++',50]];
-$('#langs').innerHTML=langs.map(l=>`<div class="lang-head"><span>${l[0]}</span><span>${l[1]}%</span></div><div class="bar"><i data-w="${l[1]}"></i></div>`).join('');
-function route(){
-  let h=location.hash.slice(1);if(!views.includes(h))h='home';
-  views.forEach(v=>{$('#v-'+v).classList.toggle('show',v===h)});
-  document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
-  $('#links').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
-  document.querySelectorAll('.bar i').forEach(b=>{b.style.width='0';if(h==='skills')setTimeout(()=>b.style.width=b.dataset.w+'%',150)});
-}
-addEventListener('hashchange',route);route();
-document.querySelectorAll('h3').forEach(h=>{h.textContent=h.textContent.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')});
-document.querySelectorAll('.thumb').forEach((t,i)=>{t.textContent=['🌦️','✅','🎮'][i]||'💻'});
-$('#burger').onclick=()=>$('#links').classList.toggle('open');
-// theme
-let isDark=true;
-function applyTheme(){document.documentElement.dataset.theme=isDark?'dark':'light';$('#theme').textContent=isDark?'Light mode':'Dark mode'}
-applyTheme();
-$('#theme').onclick=()=>{isDark=!isDark;applyTheme()};
-// cursor ring
-const ring=$('#ring'),dot=$('#dot');let x=0,y=0,rx=0,ry=0;
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;dot.style.opacity=ring.style.opacity=1;dot.style.transform=`translate(${x}px,${y}px)`});
-(function loop(){rx+=(x-rx)*.15;ry+=(y-ry)*.15;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
-document.addEventListener('pointerover',e=>{ring.classList.toggle('big',!!e.target.closest('a,button,label,.card'))});
-// snippets
-const snips=[
- {t:'Snippet title 1',l:'JavaScript',c:'// PLACEHOLDER: replace with your own code\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet("World"));'},
+$('#langs').innerHTML=langs.map(l=>`<div class="lang-head"><span>${l[0]}</span><span>${l[1]}%</span></div><div class="bar"><i data-w="${l[1]}"></i></div>`).join(''); function route(){ let h=location.hash.slice(1);if(!views.includes(h))h='home'; views.forEach(v=>{$('#v-'+v).classList.toggle('show',v===h)}); document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h)); $('#links').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'}); document.querySelectorAll('.bar i').forEach(b=>{b.style.width='0';if(h==='skills')setTimeout(()=>b.style.width=b.dataset.w+'\%',150)}); } addEventListener('hashchange',route);route(); document.querySelectorAll('h3').forEach(h=>{h.textContent=h.textContent.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')}); document.querySelectorAll('.thumb').forEach((t,i)=>{t.textContent=['🌦️','✅','🎮'][i]\vert{}\vert{}'💻'}); $('#burger').onclick=()=>$('#links').classList.toggle('open'); // theme let isDark=true; function applyTheme(){document.documentElement.dataset.theme=isDark?'dark':'light';$('#theme').textContent=isDark?'Light mode':'Dark mode'} applyTheme(); $('#theme').onclick=()=>{isDark=!isDark;applyTheme()}; // cursor ring const ring=$('#ring'),dot=$('#dot');let x=0,y=0,rx=0,ry=0; addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;dot.style.opacity=ring.style.opacity=1;dot.style.transform=`translate(${x}px,${y}px)`}); (function loop(){rx+=(x-rx)*.15;ry+=(y-ry)*.15;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})(); document.addEventListener('pointerover',e=>{ring.classList.toggle('big',!!e.target.closest('a,button,label,.card'))}); // snippets const snips=[ {t:'Snippet title 1',l:'JavaScript',c:'// PLACEHOLDER: replace with your own code\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet("World"));'},
  {t:'Snippet title 2',l:'Python',c:'# PLACEHOLDER: replace with your own code\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))'},
  {t:'Snippet title 3',l:'CSS',c:'/* PLACEHOLDER: replace with your own code */\n.button {\n  padding: 12px 20px;\n  border-radius: 10px;\n}'}
 ];
@@ -268,10 +244,16 @@ $('#cv-doc').innerHTML='<h2>'+esc(cv.name)+'</h2><p class="meta">'+(cv.title?esc
 
 const dlBtn=$('#dl-btn');
 const viewBtn=$('#view-btn');
+const pdfPath='pdf/Ayoola_Orisadare_CV.docx.pdf';
 const pdfFileName='Ayoola_Orisadare_CV.docx.pdf';
+
+dlBtn.setAttribute('href',pdfPath);
+dlBtn.setAttribute('download',pdfFileName);
+viewBtn.setAttribute('href',pdfPath);
+
 dlBtn.addEventListener('click',async(e)=>{
   try{
-    const res=await fetch(dlBtn.getAttribute('href'));
+    const res=await fetch(pdfPath);
     if(!res.ok)throw new Error('Missing file');
     const blob=await res.blob();
     const url=URL.createObjectURL(blob);
@@ -294,29 +276,12 @@ dlBtn.addEventListener('click',async(e)=>{
     a.click();
     a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
-    $('#dl-note').textContent='Downloaded CV PDF (place '+pdfFileName+' next to the HTML file to serve that exact file).';
+    $('#dl-note').textContent='Downloaded fallback CV PDF ('+pdfPath+' was not found).';
   }
 });
 
-viewBtn.addEventListener('click',async(e)=>{
-  try{
-    const res=await fetch(viewBtn.getAttribute('href'));
-    if(!res.ok)throw new Error('Missing file');
-    const blob=await res.blob();
-    const pdfBlob=blob.type==='application/pdf'?blob:new Blob([blob],{type:'application/pdf'});
-    const url=URL.createObjectURL(pdfBlob);
-    e.preventDefault();
-    window.open(url,'_blank','noopener');
-    setTimeout(()=>URL.revokeObjectURL(url),10000);
-    $('#dl-note').textContent='Opened '+pdfFileName+' in a new tab.';
-  }catch(_){
-    e.preventDefault();
-    const blob=makePdf(cvItems());
-    const url=URL.createObjectURL(blob);
-    window.open(url,'_blank','noopener');
-    setTimeout(()=>URL.revokeObjectURL(url),10000);
-    $('#dl-note').textContent='Opened generated CV PDF in a new tab.';
-  }
+viewBtn.addEventListener('click',()=>{
+  $('#dl-note').textContent='Opening '+pdfPath+' in a new tab.';
 });
 
 // fidget cloud
