@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayoola | Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fira+Code&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf4fb;--bg2:#f5f9fd;--ink:#1d3347;--mute:#546b80;--card:rgba(255,255,255,.8);--line:#d3e5f3;--accent:#2b78bd;--accent-ink:#ffffff;--code:#1d3347;--code-ink:#dcecfa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--bg2:#15222f;--ink:#e3edf7;--mute:#9fb3c8;--card:rgba(28,43,62,.8);--line:#2a3f57;--accent:#6db6f2;--accent-ink:#0c2238;--code:#0a121c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a26;--bg2:#15222f;--ink:#e3edf7;--mute:#9fb3c8;--card:rgba(28,43,62,.8);--line:#2a3f57;--accent:#6db6f2;--accent-ink:#0c2238;--code:#0a121c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font:400 1rem/1.65 Manrope,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg),var(--bg2)) fixed;transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:0 0 .6em}
+h1{font-size:clamp(2.2rem,6.5vw,3.8rem)}h2{font-size:clamp(1.5rem,4vw,2rem)}h3{font-size:1.05rem;font-weight:700;letter-spacing:-.01em}
+a{color:inherit}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sun{position:absolute;top:8%;right:8%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffd45e 60%,#ffb42e);box-shadow:0 0 70px 20px rgba(255,214,94,.55);animation:pulse 5s ease-in-out infinite}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sun{background:radial-gradient(circle,#fff,#dfe8ff 60%,#9fb4e6);box-shadow:0 0 50px 12px rgba(190,210,255,.35)}}
+:root[data-theme="dark"] .sun{background:radial-gradient(circle,#fff,#dfe8ff 60%,#9fb4e6);box-shadow:0 0 50px 12px rgba(190,210,255,.35)}
+.cloud{position:absolute;left:-30vw;height:44px;width:150px;background:var(--cloud);border-radius:50px;filter:blur(.5px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:60px;height:60px;top:-28px;left:25px}.cloud::after{width:80px;height:80px;top:-40px;left:70px}
+@keyframes drift{to{transform:translateX(160vw)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem;background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font:800 1.1rem Manrope,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.links{display:flex;gap:.3rem;align-items:center}
+.links a,.links button{font:600 .92rem Manrope,sans-serif;padding:.5rem .9rem;border-radius:10px;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer;transition:background .25s,transform .25s}
+.links a:hover,.links button:hover{background:var(--line);transform:translateY(-2px)}
+.links a.on{background:var(--accent);color:var(--accent-ink)}
+.burger{display:none;font-size:1.5rem;background:none;border:0;color:inherit;cursor:pointer}
+@media (max-width:760px){.burger{display:block}.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:.6rem;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s}.links.open{max-height:420px;opacity:1}.links a,.links button{text-align:center}}
+main{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:2rem 1.2rem 4rem}
+.view{display:none}.view.show{display:block}
+.view.show>*{animation:rise .6s both}.view.show>*:nth-child(2){animation-delay:.1s}.view.show>*:nth-child(3){animation-delay:.2s}.view.show>*:nth-child(4){animation-delay:.3s}
+.hero{padding:3.5rem 0 2rem;position:relative}
+.hero::before{content:"";position:absolute;z-index:-1;top:-30px;right:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(74,159,224,.26),transparent 70%);animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-30px,24px)}}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .85rem;border:1px solid var(--line);background:var(--card);border-radius:99px;font-size:.85rem;font-weight:600;margin-bottom:1.2rem}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#2fb56a;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,181,106,.5)}100%{box-shadow:0 0 0 8px rgba(47,181,106,0)}}
+.hero p.lead{font-size:1.2rem;max-width:34em;color:var(--mute)}
+.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:1.5rem;box-shadow:0 1px 2px rgba(20,50,80,.05);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(20,50,80,.1)}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.3rem;border-radius:10px;border:1px solid transparent;font:600 .95rem Manrope,sans-serif;background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(43,120,189,.3)}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:.4rem 0 1rem}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--accent),#8cc8f5);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.lang-head{display:flex;justify-content:space-between;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{padding:.28rem .75rem;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.85rem;font-weight:600;transition:transform .25s,border-color .25s}
+.tag:hover{transform:translateY(-2px);border-color:var(--accent)}
+.proj .thumb{height:140px;border-radius:10px;margin-bottom:1rem;background:linear-gradient(135deg,var(--line),var(--bg));font-size:3rem;display:grid;place-items:center}
+form.card{display:grid;gap:.8rem;margin-bottom:1.5rem}
+input,select,textarea{width:100%;font:inherit;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{font-family:'Fira Code',monospace;font-size:.9rem;min-height:140px;resize:vertical}
+.split{display:grid;gap:.8rem;grid-template-columns:2fr 1fr}
+@media (max-width:560px){.split{grid-template-columns:1fr}}
+pre{margin:.7rem 0 0;padding:1rem;border-radius:14px;background:var(--code);color:var(--code-ink);overflow-x:auto;font:.85rem/1.5 'Fira Code',monospace;max-height:260px}
+.snip-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.snip-top button{border:0;background:var(--line);color:inherit;border-radius:99px;padding:.3rem .8rem;cursor:pointer;font:700 .85rem Nunito}
+.empty{text-align:center;color:var(--mute)}
+footer{position:relative;z-index:1;text-align:center;padding:1.5rem;color:var(--mute);font-size:.9rem}
+#ring{position:fixed;top:0;left:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:2.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:99;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;opacity:0}
+#ring.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(74,159,224,.18)}
+#dot{position:fixed;top:0;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:99;opacity:0}
+@media (hover:none),(pointer:coarse){#ring,#dot{display:none}}
+@media (hover:hover) and (pointer:fine){body,a,button{cursor:none}input,textarea,select{cursor:text}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.cv-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.cv-doc h2{margin:0}.cv-doc h3{margin:1.5rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+.cv-doc .it{margin:.7rem 0}.cv-doc .meta{color:var(--mute);font-size:.9rem}.cv-doc ul{margin:.3rem 0 0;padding-left:1.2rem}
+#dl-note{color:var(--mute);font-size:.9rem}
+#dl-btn:disabled{opacity:.5;cursor:not-allowed}
+.cloud-toy{position:relative;display:block;width:170px;max-width:55vw;margin:0 0 1rem;padding:0;border:0;background:none;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;animation:bob 4.5s ease-in-out infinite;--cf:#fff}
+[data-theme="dark"] .cloud-toy{--cf:#dbeaf8}
+.cloud-toy .sq{display:block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cloud-toy:hover .sq{transform:scale(1.07)}.cloud-toy:active .sq{transform:scale(.9,.94)}
+.cloud-toy svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 14px rgba(43,120,189,.28));transition:transform .15s ease-out}
+.cloud-toy .cf{fill:var(--cf)}
+.cloud-toy .pupil{transition:transform .12s ease-out}
+.cloud-toy .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.cloud-toy .cf>*{transform-box:fill-box;transform-origin:center}
+.cloud-toy.shatter .cf>*{animation:burst 1.5s cubic-bezier(.5,0,.3,1)}
+.cloud-toy.shatter .eye{animation:eyegone 1.5s}
+@keyframes burst{0%{transform:none;opacity:1}30%,55%{transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(.25);opacity:0}100%{transform:none;opacity:1}}
+@keyframes eyegone{0%{opacity:1}15%,65%{opacity:0}100%{opacity:1}}
+.drop{position:absolute;width:7px;height:13px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:var(--accent);opacity:0;pointer-events:none;animation:fall .9s ease-in forwards}
+@keyframes fall{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),110px)}}
+@keyframes boing{0%{transform:scale(1)}25%{transform:scale(1.28,.68)}50%{transform:scale(.86,1.22)}75%{transform:scale(1.08,.95)}100%{transform:scale(1)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.preview{display:block;width:100%;height:auto;margin-top:1.1rem;border-radius:10px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="ring"></div><div id="dot"></div>
+
+<nav>
+  <a class="logo" href="#home">Ayoola Orisadare</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <div class="links" id="links">
+    <a href="#home" data-v="home">Home</a>
+    <a href="#projects" data-v="projects">Projects</a>
+    <a href="#skills" data-v="skills">Skills</a>
+    <a href="#snippets" data-v="snippets">Snippets</a>
+    <a href="#cv" data-v="cv">CV</a>
+  </div>
+</nav>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero">
+    <button class="cloud-toy" id="cloudToy" aria-label="Fidget cloud. Move your cursor near it or click it."><span class="sq"><svg viewBox="0 0 200 130" aria-hidden="true"><g class="cf"><circle cx="62" cy="78" r="30"/><circle cx="98" cy="54" r="40"/><circle cx="142" cy="68" r="32"/><circle cx="165" cy="90" r="22"/><circle cx="38" cy="92" r="22"/><rect x="38" y="82" width="150" height="32" rx="16"/></g><g class="eye"><circle class="pupil" cx="88" cy="80" r="5" fill="#1d3347"/></g><g class="eye"><circle class="pupil" cx="116" cy="80" r="5" fill="#1d3347"/></g></svg></span></button>
+    <h1>Ayoola<br>Software/Web developer building clean, useful web apps.</h1>
+    <p class="lead">Aspiring software/web developer; turning my ideas into clean, friendly code.</p>
+    <div class="row">
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/ayoola-o-16a76a264" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn alt" href="https://github.com/Loldr" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn alt" id="theme" aria-label="Switch between light and dark mode">Dark mode</button>
+    </div>
+  </div>
+  <h2>Career goals</h2>
+  <div class="grid">
+    <div class="card"><h3>🎯 Short term</h3><p>Get additional, relevant work experience, needed to refine my skills</p></div>
+    <div class="card"><h3>🚀 Mid term</h3><p>Land a junior developer role where I can learn from a strong team and create features in real-world scenerios.</p></div>
+    <div class="card"><h3>🌤️ Long term</h3><p>Lead teams building accessible, useful software that people enjoy using.</p></div>
+  </div>
+  <h2 style="margin-top:2.2rem">Skills</h2>
+  <div class="grid">
+    <div class="card"><h3>💻 Technical skills</h3><div class="tags"><span class="tag">Clean code</span><span class="tag">Debugging</span><span class="tag">Responsive design</span><span class="tag">Git workflow</span><span class="tag">APIs</span><span class="tag">Unity Engine</span></div></div>
+    <div class="card"><h3>🤝 Soft skills</h3><div class="tags"><span class="tag">Problem solving</span><span class="tag">Teamwork</span><span class="tag">Communication</span><span class="tag">Time management</span><span class="tag">Adaptability</span><span class="tag">Curiosity</span></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-projects">
+  <h2>Projects</h2>
+  <p class="lead" style="color:var(--mute)">A few things I’ve built.</p>
+  <div class="grid">
+    <article class="card proj"><div class="thumb">🌦️</div><h3>Weather Dashboard</h3><p>Live forecasts with charts and location search.</p><div class="tags"><span class="tag">HTML</span><span class="tag">API</span></div><div class="row"><a class="btn alt" href="https://github.com/Loldr/Weather-app" target="_blank" rel="noopener">View code</a></div><img class="preview" src="C:\Users\ayool\Downloads\portfolio website\weather_app.png" alt="Preview of the Weather Dashboard showing London weather and a 24 hour temperature chart" loading="lazy"></article>
+    <article class="card proj"><div class="thumb">✅</div><h3>Task Tracker</h3><p>A to‑do app with filters, due dates and saved lists.</p><div class="tags"><span class="tag">React</span><span class="tag">CSS</span></div><div class="row"><a class="btn alt" href="https://github.com/Loldr/Task-planner" target="_blank" rel="noopener">View code</a></div><img class="preview" src="C:\Users\ayool\Downloads\portfolio website\taskmanager.png" alt="Preview of the Task Tracker app showing a progress bar, an add task form and a task list" loading="lazy"></article>
+    <article class="card proj"><div class="thumb">🎮</div><h3>Sky Runner Game</h3><p>A small python game with points and levels.</p><div class="tags"><span class="tag">Python</span><a class="btn alt" href="https://github.com/Loldr/Q-BERT-DEMO" target="_blank" rel="noopener">View code</a></div><img class="preview" src="C:\Users\ayool\Downloads\portfolio website\qbertgame.png" alt="Preview of the Sky Runner game showing a yellow character jumping between green platforms" loading="lazy"></article>
+  </div>
+</section>
+
+<section class="view" id="v-skills">
+  <h2>Programming languages</h2>
+  <div class="card" id="langs"></div>
+  <h2 style="margin-top:2.2rem">Coding skills</h2>
+  <div class="grid">
+    <div class="card"><h3>🧱 Front end</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Accessibility</span></div></div>
+    <div class="card"><h3>🛠️ Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Unity Engine</span></div></div>
+    <div class="card"><h3>🧠 Concepts</h3><div class="tags"><span class="tag">Data structures</span><span class="tag">Algorithms</span><span class="tag">OOP</span><span class="tag">Agile</span></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-snippets">
+  <h2>Code snippets</h2>
+  <p style="color:var(--mute)">A few pieces of code I wrote.</p>
+  <div class="grid" id="snips" style="grid-template-columns:1fr"></div>
+</section>
+<section class="view" id="v-cv">
+  <div class="cv-head">
+    <div>
+      <h2 style="margin:0 0 .2em">CV</h2>
+      <span id="dl-note">Download Ayoola_Orisadare_CV.docx.pdf</span>
+    </div>
+    <div class="cv-actions">
+      <a class="btn" id="dl-btn" href="Ayoola_Orisadare_CV.docx.pdf" download="Ayoola_Orisadare_CV.docx.pdf">Download CV (PDF)</a>
+      <a class="btn alt" id="view-btn" href="Ayoola_Orisadare_CV.docx.pdf" target="_blank" rel="noopener">View full PDF</a>
+    </div>
+  </div>
+  <div class="card cv-doc" id="cv-doc"></div>
+</section>
+</main>
+
+
+<script>
+const $=s=>document.querySelector(s);
+// views
+const views=['home','projects','skills','snippets','cv'];
+const langs=[['JavaScript',40],['Python',70],['HTML & CSS',75],['C#',75],['C++',50]];
+$('#langs').innerHTML=langs.map(l=>`<div class="lang-head"><span>${l[0]}</span><span>${l[1]}%</span></div><div class="bar"><i data-w="${l[1]}"></i></div>`).join('');
+function route(){
+  let h=location.hash.slice(1);if(!views.includes(h))h='home';
+  views.forEach(v=>{$('#v-'+v).classList.toggle('show',v===h)});
+  document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
+  $('#links').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.bar i').forEach(b=>{b.style.width='0';if(h==='skills')setTimeout(()=>b.style.width=b.dataset.w+'%',150)});
+}
+addEventListener('hashchange',route);route();
+document.querySelectorAll('h3').forEach(h=>{h.textContent=h.textContent.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')});
+document.querySelectorAll('.thumb').forEach((t,i)=>{t.textContent=['🌦️','✅','🎮'][i]||'💻'});
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+// theme
+let isDark=true;
+function applyTheme(){document.documentElement.dataset.theme=isDark?'dark':'light';$('#theme').textContent=isDark?'Light mode':'Dark mode'}
+applyTheme();
+$('#theme').onclick=()=>{isDark=!isDark;applyTheme()};
+// cursor ring
+const ring=$('#ring'),dot=$('#dot');let x=0,y=0,rx=0,ry=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;dot.style.opacity=ring.style.opacity=1;dot.style.transform=`translate(${x}px,${y}px)`});
+(function loop(){rx+=(x-rx)*.15;ry+=(y-ry)*.15;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+document.addEventListener('pointerover',e=>{ring.classList.toggle('big',!!e.target.closest('a,button,label,.card'))});
+// snippets
+const snips=[
+ {t:'Snippet title 1',l:'JavaScript',c:'// PLACEHOLDER: replace with your own code\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet("World"));'},
+ {t:'Snippet title 2',l:'Python',c:'# PLACEHOLDER: replace with your own code\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))'},
+ {t:'Snippet title 3',l:'CSS',c:'/* PLACEHOLDER: replace with your own code */\n.button {\n  padding: 12px 20px;\n  border-radius: 10px;\n}'}
+];
+const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function save(){try{localStorage.setItem('snips',JSON.stringify(snips))}catch(e){}}
+function draw(){
+  $('#snips').innerHTML=snips.length?snips.map((s,i)=>`<div class="card"><div class="snip-top"><div><h3 style="margin:0">${esc(s.t)}</h3><small>${esc(s.l)}</small></div><div><button data-c="${i}">Copy</button></div></div><pre><code>${esc(s.c)}</code></pre></div>`).join(''):'<div class="card empty">No snippets yet. Paste code or upload a file above to add your first one.</div>';
+}
+draw();
+$('#snips').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){try{navigator.clipboard.writeText(snips[+b.dataset.c].c);b.textContent='Copied'}catch(_){}}};
+
+// CV
+const cv={name:'Ayoola Orisadare', contact:'ayoolaorisadare@gmail.com',summary:'Motivated developer with a strong foundation in web development ',exp:[{r:'Intern at FAAN (Federal Airport Authority of Nigeria)',p:['Built and maintained responsive web features.','Worked in a team using Git and code reviews.']}],edu:[{r:'BSc Data science and AI ',o:'University of Dundee',d:'2026 - Present'}],tech:'JavaScript, Python, HTML & CSS, C#, C++, Unity Engine, Git, Debugging',soft:'Problem solving, Teamwork, Communication, Time management'};
+function wrap(t,n){const o=[];let l='';String(t||'').split(' ').forEach(w=>{if((l+' '+w).trim().length>n){o.push(l);l=w}else l=(l+' '+w).trim()});if(l)o.push(l);return o}
+function cvItems(){const a=[],H=t=>a.push({t:t.toUpperCase(),s:12,b:1,g:3}),L=(t,b,g)=>a.push({t,s:10.5,b,g:g||0});
+  a.push({t:cv.name,s:24,b:1});
+  if(cv.title)a.push({t:cv.title,s:13});
+  if(cv.contact)a.push({t:cv.contact,s:10,g:14});
+  H('Summary');wrap(cv.summary,88).forEach(x=>L(x));if(a.length)a[a.length-1].g=12;
+  H('Experience');cv.exp.forEach(e=>{
+    const head=[e.r,e.o].filter(Boolean).join(' - ');
+    if(head)L(head,1);
+    if(e.d)L(e.d);
+    (e.p||[]).forEach(x=>L('- '+x));
+    if(a.length)a[a.length-1].g=8;
+  });
+  H('Education');cv.edu.forEach(e=>{
+    const head=[e.r,e.o].filter(Boolean).join(' - ');
+    if(head)L(head,1);
+    if(e.d)L(e.d,0,8);
+  });
+  H('Technical skills');L(cv.tech,0,8);H('Soft skills');L(cv.soft);return a}
+function makePdf(items){const E=t=>String(t||'').replace(/[^\x20-\x7E]/g,'').replace(/[\\()]/g,'\\$&');
+  const pages=[];let cur=[],y=800;
+  items.forEach(it=>{const lead=it.s*1.5;if(y-lead<50){pages.push(cur);cur=[];y=800}y-=lead;cur.push('BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 50 '+y+' Td ('+E(it.t)+') Tj ET');y-=(it.g||0)});
+  pages.push(cur);const o=[];
+  o[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  o[2]='<< /Type /Pages /Kids ['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+'] /Count '+pages.length+' >>';
+  o[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';o[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+  pages.forEach((p,i)=>{const s=p.join('\n');o[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';o[6+i*2]='<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream'});
+  let out='%PDF-1.4\n';const off=[];
+  for(let i=1;i<o.length;i++){off[i]=out.length;out+=i+' 0 obj\n'+o[i]+'\nendobj\n'}
+  const x=out.length;out+='xref\n0 '+o.length+'\n0000000000 65535 f \n';
+  for(let i=1;i<o.length;i++)out+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+  out+='trailer\n<< /Size '+o.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';
+  return new Blob([out],{type:'application/pdf'})}
+$('#cv-doc').innerHTML='<h2>'+esc(cv.name)+'</h2><p class="meta">'+(cv.title?esc(cv.title)+'<br>':'')+esc(cv.contact)+'</p>'
++'<h3>Summary</h3><p>'+esc(cv.summary)+'</p><h3>Experience</h3>'
++cv.exp.map(e=>'<div class="it"><strong>'+esc(e.r)+'</strong>'+(e.o?', '+esc(e.o):'')+(e.d?'<div class="meta">'+esc(e.d)+'</div>':'')+'<ul>'+(e.p||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')
++'<h3>Education</h3>'+cv.edu.map(e=>'<div class="it"><strong>'+esc(e.r)+'</strong>'+(e.o?', '+esc(e.o):'')+(e.d?'<div class="meta">'+esc(e.d)+'</div>':'')+'</div>').join('')
++'<h3>Technical skills</h3><p>'+esc(cv.tech)+'</p><h3>Soft skills</h3><p>'+esc(cv.soft)+'</p>';
+
+const dlBtn=$('#dl-btn');
+const viewBtn=$('#view-btn');
+const pdfFileName='Ayoola_Orisadare_CV.docx.pdf';
+dlBtn.addEventListener('click',async(e)=>{
+  try{
+    const res=await fetch(dlBtn.getAttribute('href'));
+    if(!res.ok)throw new Error('Missing file');
+    const blob=await res.blob();
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=pdfFileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $('#dl-note').textContent='Downloaded '+pdfFileName+'.';
+  }catch(_){
+    e.preventDefault();
+    const blob=makePdf(cvItems());
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=pdfFileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $('#dl-note').textContent='Downloaded CV PDF (place '+pdfFileName+' next to the HTML file to serve that exact file).';
+  }
+});
+
+viewBtn.addEventListener('click',async(e)=>{
+  try{
+    const res=await fetch(viewBtn.getAttribute('href'));
+    if(!res.ok)throw new Error('Missing file');
+    const blob=await res.blob();
+    const pdfBlob=blob.type==='application/pdf'?blob:new Blob([blob],{type:'application/pdf'});
+    const url=URL.createObjectURL(pdfBlob);
+    e.preventDefault();
+    window.open(url,'_blank','noopener');
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    $('#dl-note').textContent='Opened '+pdfFileName+' in a new tab.';
+  }catch(_){
+    e.preventDefault();
+    const blob=makePdf(cvItems());
+    const url=URL.createObjectURL(blob);
+    window.open(url,'_blank','noopener');
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    $('#dl-note').textContent='Opened generated CV PDF in a new tab.';
+  }
+});
+
+// fidget cloud
+const toy=$('#cloudToy'),tsvg=toy.querySelector('svg'),pup=toy.querySelectorAll('.pupil'),sqz=toy.querySelector('.sq');
+addEventListener('pointermove',e=>{const r=toy.getBoundingClientRect();if(!r.width)return;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(d,320)/320,nx=dx/d,ny=dy/d;tsvg.style.transform='rotate('+(nx*k*10)+'deg) translate('+(nx*k*10)+'px,'+(ny*k*6)+'px)';pup.forEach(p=>{p.style.transform='translate('+(nx*3)+'px,'+(ny*3)+'px)'})});
+let busy=false;
+toy.addEventListener('click',()=>{if(busy)return;busy=true;toy.querySelectorAll('.cf>*').forEach(el=>{const a=Math.random()*6.28,dist=90+Math.random()*80;el.style.setProperty('--tx',Math.cos(a)*dist+'px');el.style.setProperty('--ty',Math.sin(a)*dist+'px');el.style.setProperty('--r',(Math.random()*360-180)+'deg')});toy.classList.add('shatter');setTimeout(()=>{toy.classList.remove('shatter');busy=false},1500)});
+</script>
+</body>
+</html>
