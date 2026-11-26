@@ -249,9 +249,21 @@ if(ring&&dot){
 }
 // snippets
 const snips=[
- {t:'Snippet title 1',l:'JavaScript',c:'// PLACEHOLDER: replace with your own code\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet("World"));'},
- {t:'Snippet title 2',l:'Python',c:'# PLACEHOLDER: replace with your own code\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))'},
- {t:'Snippet title 3',l:'CSS',c:'/* PLACEHOLDER: replace with your own code */\n.button {\n  padding: 12px 20px;\n  border-radius: 10px;\n}'}
+ {
+   t:'Theme Variables & Dark Mode Override',
+   l:'CSS (taskmang.css)',
+   c:':root {\n  --bg: #e9edf2;\n  --surface: #ffffff;\n  --ink: #17233a;\n  --accent: #2b55e6;\n  color-scheme: light;\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n    --bg: #0f1624;\n    --surface: #182235;\n    --ink: #e8edf6;\n    --accent: #6f8dff;\n    color-scheme: dark;\n  }\n}'
+ },
+ {
+   t:'LocalStorage Persistence & Memoized Task Sorting',
+   l:'JSX / React (functmg.jsx)',
+   c:'useEffect(() => {\n  try {\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));\n  } catch (e) {\n    // Ignore storage errors\n  }\n}, [tasks]);\n\nconst visibleTasks = useMemo(() => {\n  const list = tasks.filter((t) =>\n    filter === "all" ? true : filter === "done" ? t.done : !t.done\n  );\n  return [...list].sort(\n    (a, b) => a.done - b.done || PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority]\n  );\n}, [tasks, filter]);'
+ },
+ {
+   t:'Physics Step, Screen Wrap & Platform Collision',
+   l:'Python (sky_runner.py)',
+   c:'self.px += self.pvx\nself.pvy += .45\nself.py += self.pvy\nif self.px < -10:\n    self.px = W + 10\nif self.px > W + 10:\n    self.px = -10\n\nif (self.pvy > 0 and self.prev_y <= q["y"] + 2 and self.py >= q["y"]\n        and self.px + 12 > q["x"] and self.px - 12 < q["x"] + q["w"]):\n    if q["type"] == 2:\n        q["broken"] = True\n    else:\n        self.pvy = -12.6'
+ }
 ];
 const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function draw(){
