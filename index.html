@@ -116,7 +116,7 @@ footer{position:relative;z-index:1;text-align:center;padding:1.5rem;color:var(--
 </nav>
 
 <main>
-<section class="view" id="v-home">
+<section class="view show" id="v-home">
   <div class="hero">
     <button class="cloud-toy" id="cloudToy" aria-label="Fidget cloud. Move your cursor near it or click it."><span class="sq"><svg viewBox="0 0 200 130" aria-hidden="true"><g class="cf"><circle cx="62" cy="78" r="30"/><circle cx="98" cy="54" r="40"/><circle cx="142" cy="68" r="32"/><circle cx="165" cy="90" r="22"/><circle cx="38" cy="92" r="22"/><rect x="38" y="82" width="150" height="32" rx="16"/></g><g class="eye"><circle class="pupil" cx="88" cy="80" r="5" fill="#1d3347"/></g><g class="eye"><circle class="pupil" cx="116" cy="80" r="5" fill="#1d3347"/></g></svg></span></button>
     <h1>Ayoola<br>Software/Web developer building clean, useful web apps.</h1>
@@ -167,6 +167,7 @@ footer{position:relative;z-index:1;text-align:center;padding:1.5rem;color:var(--
   <p style="color:var(--mute)">A few pieces of code I wrote.</p>
   <div class="grid" id="snips" style="grid-template-columns:1fr"></div>
 </section>
+
 <section class="view" id="v-cv">
   <div class="cv-head">
     <div>
@@ -182,29 +183,116 @@ footer{position:relative;z-index:1;text-align:center;padding:1.5rem;color:var(--
 </section>
 </main>
 
-
 <script>
 const $=s=>document.querySelector(s);
 // views
 const views=['home','projects','skills','snippets','cv'];
 const langs=[['JavaScript',40],['Python',70],['HTML & CSS',75],['C#',75],['C++',50]];
-$('#langs').innerHTML=langs.map(l=>`<div class="lang-head"><span>${l[0]}</span><span>${l[1]}%</span></div><div class="bar"><i data-w="${l[1]}"></i></div>`).join(''); function route(){ let h=location.hash.slice(1);if(!views.includes(h))h='home'; views.forEach(v=>{$('#v-'+v).classList.toggle('show',v===h)}); document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h)); $('#links').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'}); document.querySelectorAll('.bar i').forEach(b=>{b.style.width='0';if(h==='skills')setTimeout(()=>b.style.width=b.dataset.w+'\%',150)}); } addEventListener('hashchange',route);route(); document.querySelectorAll('h3').forEach(h=>{h.textContent=h.textContent.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')}); document.querySelectorAll('.thumb').forEach((t,i)=>{t.textContent=['🌦️','✅','🎮'][i]\vert{}\vert{}'💻'}); $('#burger').onclick=()=>$('#links').classList.toggle('open'); // theme let isDark=true; function applyTheme(){document.documentElement.dataset.theme=isDark?'dark':'light';$('#theme').textContent=isDark?'Light mode':'Dark mode'} applyTheme(); $('#theme').onclick=()=>{isDark=!isDark;applyTheme()}; // cursor ring const ring=$('#ring'),dot=$('#dot');let x=0,y=0,rx=0,ry=0; addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;dot.style.opacity=ring.style.opacity=1;dot.style.transform=`translate(${x}px,${y}px)`}); (function loop(){rx+=(x-rx)*.15;ry+=(y-ry)*.15;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})(); document.addEventListener('pointerover',e=>{ring.classList.toggle('big',!!e.target.closest('a,button,label,.card'))}); // snippets const snips=[ {t:'Snippet title 1',l:'JavaScript',c:'// PLACEHOLDER: replace with your own code\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet("World"));'},
+const langsEl=$('#langs');
+if(langsEl){
+  langsEl.innerHTML=langs.map(l=>`<div class="lang-head"><span>${l[0]}</span><span>${l[1]}%</span></div><div class="bar"><i data-w="${l[1]}"></i></div>`).join('');
+}
+function route(){
+  let h=location.hash.slice(1);
+  if(!views.includes(h))h='home';
+  views.forEach(v=>{
+    const el=$('#v-'+v);
+    if(el)el.classList.toggle('show',v===h);
+  });
+  document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
+  const linksEl=$('#links');
+  if(linksEl)linksEl.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.bar i').forEach(b=>{
+    b.style.width='0';
+    if(h==='skills')setTimeout(()=>{b.style.width=b.dataset.w+'%'},150);
+  });
+}
+addEventListener('hashchange',route);
+route();
+document.querySelectorAll('h3').forEach(h=>{h.textContent=h.textContent.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')});
+document.querySelectorAll('.thumb').forEach((t,i)=>{t.textContent=['🌦️','✅','🎮'][i]||'💻'});
+const burgerEl=$('#burger');
+if(burgerEl){
+  burgerEl.onclick=()=>{const linksEl=$('#links');if(linksEl)linksEl.classList.toggle('open')};
+}
+// theme
+let isDark=true;
+function applyTheme(){
+  document.documentElement.dataset.theme=isDark?'dark':'light';
+  const themeBtn=$('#theme');
+  if(themeBtn)themeBtn.textContent=isDark?'Light mode':'Dark mode';
+}
+applyTheme();
+const themeBtn=$('#theme');
+if(themeBtn){
+  themeBtn.onclick=()=>{isDark=!isDark;applyTheme()};
+}
+// cursor ring
+const ring=$('#ring'),dot=$('#dot');
+let x=0,y=0,rx=0,ry=0;
+if(ring&&dot){
+  addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    x=e.clientX;y=e.clientY;
+    dot.style.opacity=ring.style.opacity=1;
+    dot.style.transform=`translate(${x}px,${y}px)`;
+  });
+  (function loop(){
+    rx+=(x-rx)*.15;ry+=(y-ry)*.15;
+    ring.style.transform=`translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('pointerover',e=>{
+    ring.classList.toggle('big',!!e.target.closest('a,button,label,.card'));
+  });
+}
+// snippets
+const snips=[
+ {t:'Snippet title 1',l:'JavaScript',c:'// PLACEHOLDER: replace with your own code\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet("World"));'},
  {t:'Snippet title 2',l:'Python',c:'# PLACEHOLDER: replace with your own code\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))'},
  {t:'Snippet title 3',l:'CSS',c:'/* PLACEHOLDER: replace with your own code */\n.button {\n  padding: 12px 20px;\n  border-radius: 10px;\n}'}
 ];
 const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function save(){try{localStorage.setItem('snips',JSON.stringify(snips))}catch(e){}}
 function draw(){
-  $('#snips').innerHTML=snips.length?snips.map((s,i)=>`<div class="card"><div class="snip-top"><div><h3 style="margin:0">${esc(s.t)}</h3><small>${esc(s.l)}</small></div><div><button data-c="${i}">Copy</button></div></div><pre><code>${esc(s.c)}</code></pre></div>`).join(''):'<div class="card empty">No snippets yet. Paste code or upload a file above to add your first one.</div>';
+  const snipsEl=$('#snips');
+  if(!snipsEl)return;
+  snipsEl.innerHTML=snips.length
+    ?snips.map((s,i)=>`<div class="card"><div class="snip-top"><div><h3 style="margin:0">${esc(s.t)}</h3><small>${esc(s.l)}</small></div><div><button data-c="${i}">Copy</button></div></div><pre><code>${esc(s.c)}</code></pre></div>`).join('')
+    :'<div class="card empty">No snippets yet.</div>';
 }
 draw();
-$('#snips').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.c){try{navigator.clipboard.writeText(snips[+b.dataset.c].c);b.textContent='Copied'}catch(_){}}};
-
+const snipsEl=$('#snips');
+if(snipsEl){
+  snipsEl.onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.dataset.c){
+      try{navigator.clipboard.writeText(snips[+b.dataset.c].c);b.textContent='Copied'}catch(_){}
+    }
+  };
+}
 // CV
-const cv={name:'Ayoola Orisadare', contact:'ayoolaorisadare@gmail.com',summary:'Motivated developer with a strong foundation in web development ',exp:[{r:'Intern at FAAN (Federal Airport Authority of Nigeria)',p:['Built and maintained responsive web features.','Worked in a team using Git and code reviews.']}],edu:[{r:'BSc Data science and AI ',o:'University of Dundee',d:'2026 - Present'}],tech:'JavaScript, Python, HTML & CSS, C#, C++, Unity Engine, Git, Debugging',soft:'Problem solving, Teamwork, Communication, Time management'};
-function wrap(t,n){const o=[];let l='';String(t||'').split(' ').forEach(w=>{if((l+' '+w).trim().length>n){o.push(l);l=w}else l=(l+' '+w).trim()});if(l)o.push(l);return o}
-function cvItems(){const a=[],H=t=>a.push({t:t.toUpperCase(),s:12,b:1,g:3}),L=(t,b,g)=>a.push({t,s:10.5,b,g:g||0});
+const cv={
+  name:'Ayoola Orisadare',
+  contact:'ayoolaorisadare@gmail.com',
+  summary:'Motivated developer with a strong foundation in web development ',
+  exp:[{r:'Intern at FAAN (Federal Airport Authority of Nigeria)',p:['Built and maintained responsive web features.','Worked in a team using Git and code reviews.']}],
+  edu:[{r:'BSc Data science and AI ',o:'University of Dundee',d:'2026 - Present'}],
+  tech:'JavaScript, Python, HTML & CSS, C#, C++, Unity Engine, Git, Debugging',
+  soft:'Problem solving, Teamwork, Communication, Time management'
+};
+function wrap(t,n){
+  const o=[];let l='';
+  String(t||'').split(' ').forEach(w=>{
+    if((l+' '+w).trim().length>n){o.push(l);l=w}
+    else l=(l+' '+w).trim();
+  });
+  if(l)o.push(l);
+  return o;
+}
+function cvItems(){
+  const a=[],H=t=>a.push({t:t.toUpperCase(),s:12,b:1,g:3}),L=(t,b,g)=>a.push({t,s:10.5,b,g:g||0});
   a.push({t:cv.name,s:24,b:1});
   if(cv.title)a.push({t:cv.title,s:13});
   if(cv.contact)a.push({t:cv.contact,s:10,g:14});
@@ -221,74 +309,115 @@ function cvItems(){const a=[],H=t=>a.push({t:t.toUpperCase(),s:12,b:1,g:3}),L=(t
     if(head)L(head,1);
     if(e.d)L(e.d,0,8);
   });
-  H('Technical skills');L(cv.tech,0,8);H('Soft skills');L(cv.soft);return a}
-function makePdf(items){const E=t=>String(t||'').replace(/[^\x20-\x7E]/g,'').replace(/[\\()]/g,'\\$&');
+  H('Technical skills');L(cv.tech,0,8);H('Soft skills');L(cv.soft);return a;
+}
+function makePdf(items){
+  const E=t=>String(t||'').replace(/[^\x20-\x7E]/g,'').replace(/[\\()]/g,'\\$&');
   const pages=[];let cur=[],y=800;
-  items.forEach(it=>{const lead=it.s*1.5;if(y-lead<50){pages.push(cur);cur=[];y=800}y-=lead;cur.push('BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 50 '+y+' Td ('+E(it.t)+') Tj ET');y-=(it.g||0)});
+  items.forEach(it=>{
+    const lead=it.s*1.5;
+    if(y-lead<50){pages.push(cur);cur=[];y=800}
+    y-=lead;
+    cur.push('BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 50 '+y+' Td ('+E(it.t)+') Tj ET');
+    y-=(it.g||0);
+  });
   pages.push(cur);const o=[];
   o[1]='<< /Type /Catalog /Pages 2 0 R >>';
   o[2]='<< /Type /Pages /Kids ['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+'] /Count '+pages.length+' >>';
-  o[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';o[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
-  pages.forEach((p,i)=>{const s=p.join('\n');o[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';o[6+i*2]='<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream'});
+  o[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+  o[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+  pages.forEach((p,i)=>{
+    const s=p.join('\n');
+    o[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';
+    o[6+i*2]='<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream';
+  });
   let out='%PDF-1.4\n';const off=[];
   for(let i=1;i<o.length;i++){off[i]=out.length;out+=i+' 0 obj\n'+o[i]+'\nendobj\n'}
   const x=out.length;out+='xref\n0 '+o.length+'\n0000000000 65535 f \n';
   for(let i=1;i<o.length;i++)out+=String(off[i]).padStart(10,'0')+' 00000 n \n';
   out+='trailer\n<< /Size '+o.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';
-  return new Blob([out],{type:'application/pdf'})}
-$('#cv-doc').innerHTML='<h2>'+esc(cv.name)+'</h2><p class="meta">'+(cv.title?esc(cv.title)+'<br>':'')+esc(cv.contact)+'</p>'
-+'<h3>Summary</h3><p>'+esc(cv.summary)+'</p><h3>Experience</h3>'
-+cv.exp.map(e=>'<div class="it"><strong>'+esc(e.r)+'</strong>'+(e.o?', '+esc(e.o):'')+(e.d?'<div class="meta">'+esc(e.d)+'</div>':'')+'<ul>'+(e.p||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')
-+'<h3>Education</h3>'+cv.edu.map(e=>'<div class="it"><strong>'+esc(e.r)+'</strong>'+(e.o?', '+esc(e.o):'')+(e.d?'<div class="meta">'+esc(e.d)+'</div>':'')+'</div>').join('')
-+'<h3>Technical skills</h3><p>'+esc(cv.tech)+'</p><h3>Soft skills</h3><p>'+esc(cv.soft)+'</p>';
+  return new Blob([out],{type:'application/pdf'});
+}
+const cvDocEl=$('#cv-doc');
+if(cvDocEl){
+  cvDocEl.innerHTML='<h2>'+esc(cv.name)+'</h2><p class="meta">'+(cv.title?esc(cv.title)+'<br>':'')+esc(cv.contact)+'</p>'
+  +'<h3>Summary</h3><p>'+esc(cv.summary)+'</p><h3>Experience</h3>'
+  +cv.exp.map(e=>'<div class="it"><strong>'+esc(e.r)+'</strong>'+(e.o?', '+esc(e.o):'')+(e.d?'<div class="meta">'+esc(e.d)+'</div>':'')+'<ul>'+(e.p||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')
+  +'<h3>Education</h3>'+cv.edu.map(e=>'<div class="it"><strong>'+esc(e.r)+'</strong>'+(e.o?', '+esc(e.o):'')+(e.d?'<div class="meta">'+esc(e.d)+'</div>':'')+'</div>').join('')
+  +'<h3>Technical skills</h3><p>'+esc(cv.tech)+'</p><h3>Soft skills</h3><p>'+esc(cv.soft)+'</p>';
+}
 
 const dlBtn=$('#dl-btn');
 const viewBtn=$('#view-btn');
+const dlNote=$('#dl-note');
 const pdfPath='pdf/Ayoola_Orisadare_CV.docx.pdf';
 const pdfFileName='Ayoola_Orisadare_CV.docx.pdf';
 
-dlBtn.setAttribute('href',pdfPath);
-dlBtn.setAttribute('download',pdfFileName);
-viewBtn.setAttribute('href',pdfPath);
+if(dlBtn){
+  dlBtn.setAttribute('href',pdfPath);
+  dlBtn.setAttribute('download',pdfFileName);
+  dlBtn.addEventListener('click',async(e)=>{
+    try{
+      const res=await fetch(pdfPath);
+      if(!res.ok)throw new Error('Missing file');
+      const blob=await res.blob();
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=pdfFileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      if(dlNote)dlNote.textContent='Downloaded '+pdfFileName+'.';
+    }catch(_){
+      e.preventDefault();
+      const blob=makePdf(cvItems());
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=pdfFileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      if(dlNote)dlNote.textContent='Downloaded fallback CV PDF ('+pdfPath+' was not found).';
+    }
+  });
+}
 
-dlBtn.addEventListener('click',async(e)=>{
-  try{
-    const res=await fetch(pdfPath);
-    if(!res.ok)throw new Error('Missing file');
-    const blob=await res.blob();
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download=pdfFileName;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    $('#dl-note').textContent='Downloaded '+pdfFileName+'.';
-  }catch(_){
-    e.preventDefault();
-    const blob=makePdf(cvItems());
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download=pdfFileName;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    $('#dl-note').textContent='Downloaded fallback CV PDF ('+pdfPath+' was not found).';
-  }
-});
-
-viewBtn.addEventListener('click',()=>{
-  $('#dl-note').textContent='Opening '+pdfPath+' in a new tab.';
-});
+if(viewBtn){
+  viewBtn.setAttribute('href',pdfPath);
+  viewBtn.addEventListener('click',()=>{
+    if(dlNote)dlNote.textContent='Opening '+pdfPath+' in a new tab.';
+  });
+}
 
 // fidget cloud
-const toy=$('#cloudToy'),tsvg=toy.querySelector('svg'),pup=toy.querySelectorAll('.pupil'),sqz=toy.querySelector('.sq');
-addEventListener('pointermove',e=>{const r=toy.getBoundingClientRect();if(!r.width)return;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(d,320)/320,nx=dx/d,ny=dy/d;tsvg.style.transform='rotate('+(nx*k*10)+'deg) translate('+(nx*k*10)+'px,'+(ny*k*6)+'px)';pup.forEach(p=>{p.style.transform='translate('+(nx*3)+'px,'+(ny*3)+'px)'})});
-let busy=false;
-toy.addEventListener('click',()=>{if(busy)return;busy=true;toy.querySelectorAll('.cf>*').forEach(el=>{const a=Math.random()*6.28,dist=90+Math.random()*80;el.style.setProperty('--tx',Math.cos(a)*dist+'px');el.style.setProperty('--ty',Math.sin(a)*dist+'px');el.style.setProperty('--r',(Math.random()*360-180)+'deg')});toy.classList.add('shatter');setTimeout(()=>{toy.classList.remove('shatter');busy=false},1500)});
+const toy=$('#cloudToy');
+if(toy){
+  const tsvg=toy.querySelector('svg'),pup=toy.querySelectorAll('.pupil');
+  addEventListener('pointermove',e=>{
+    const r=toy.getBoundingClientRect();
+    if(!r.width||!tsvg)return;
+    const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(d,320)/320,nx=dx/d,ny=dy/d;
+    tsvg.style.transform='rotate('+(nx*k*10)+'deg) translate('+(nx*k*10)+'px,'+(ny*k*6)+'px)';
+    pup.forEach(p=>{p.style.transform='translate('+(nx*3)+'px,'+(ny*3)+'px)'});
+  });
+  let busy=false;
+  toy.addEventListener('click',()=>{
+    if(busy)return;
+    busy=true;
+    toy.querySelectorAll('.cf>*').forEach(el=>{
+      const a=Math.random()*6.28,dist=90+Math.random()*80;
+      el.style.setProperty('--tx',Math.cos(a)*dist+'px');
+      el.style.setProperty('--ty',Math.sin(a)*dist+'px');
+      el.style.setProperty('--r',(Math.random()*360-180)+'deg');
+    });
+    toy.classList.add('shatter');
+    setTimeout(()=>{toy.classList.remove('shatter');busy=false},1500);
+  });
+}
 </script>
 </body>
 </html>
